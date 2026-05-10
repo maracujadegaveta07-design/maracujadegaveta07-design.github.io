@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sandbox Energético 3D</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body>
+    <div id="app">
+        <canvas id="scene"></canvas>
+
+        <div id="hud-top">
+            <div class="stat">
+                <span class="label">⚡ Energia</span>
+                <span id="stat-energy" class="value">0 FE</span>
+            </div>
+            <div class="stat">
+                <span class="label">📈 Produção</span>
+                <span id="stat-prod" class="value">0 FE/s</span>
+            </div>
+            <div class="stat">
+                <span class="label">🔋 Capacidade</span>
+                <span id="stat-cap" class="value">0 FE</span>
+            </div>
+            <div class="stat">
+                <span class="label">🔌 Transmissão</span>
+                <span id="stat-trans" class="value">0 FE/s</span>
+            </div>
+        </div>
+
+        <aside id="palette">
+            <h2>Construção</h2>
+
+            <div class="category">
+                <h3>Geradores</h3>
+                <button class="item" data-id="gen_calor">
+                    <div class="ico" style="background:#e74c3c"></div>
+                    <div class="info"><b>Gerador de Calor</b><small>75.00 FE/s</small></div>
+                </button>
+                <button class="item" data-id="gen_eolico">
+                    <div class="ico" style="background:#3498db"></div>
+                    <div class="info"><b>Gerador Eólico</b><small>150.00 FE/s</small></div>
+                </button>
+                <button class="item" data-id="gen_solar">
+                    <div class="ico" style="background:#f1c40f"></div>
+                    <div class="info"><b>Gerador Solar</b><small>17.80 FE/s</small></div>
+                </button>
+                <button class="item" data-id="gen_solar_adv">
+                    <div class="ico" style="background:#f39c12"></div>
+                    <div class="info"><b>Solar Avançado</b><small>105.60 FE/s</small></div>
+                </button>
+            </div>
+
+            <div class="category">
+                <h3>Baterias</h3>
+                <button class="item" data-id="bat_basica">
+                    <div class="ico" style="background:#27ae60"></div>
+                    <div class="info"><b>Básica</b><small>1.60 MFE / 1.60 KFE/s</small></div>
+                </button>
+                <button class="item" data-id="bat_avancada">
+                    <div class="ico" style="background:#16a085"></div>
+                    <div class="info"><b>Avançada</b><small>6.40 MFE / 6.40 KFE/s</small></div>
+                </button>
+                <button class="item" data-id="bat_elite">
+                    <div class="ico" style="background:#8e44ad"></div>
+                    <div class="info"><b>Elite</b><small>25.60 MFE / 25.60 KFE/s</small></div>
+                </button>
+                <button class="item" data-id="bat_ultimate">
+                    <div class="ico" style="background:#c0392b"></div>
+                    <div class="info"><b>Ultimate</b><small>102.40 MFE / 102.40 KFE/s</small></div>
+                </button>
+            </div>
+
+            <div class="category">
+                <h3>Cabos</h3>
+                <button class="item" data-id="cabo_universal">
+                    <div class="ico" style="background:#95a5a6"></div>
+                    <div class="info"><b>Universal</b><small>3.20 KFE/s</small></div>
+                </button>
+                <button class="item" data-id="cabo_avancado">
+                    <div class="ico" style="background:#7f8c8d"></div>
+                    <div class="info"><b>Avançado</b><small>51.20 KFE/s</small></div>
+                </button>
+                <button class="item" data-id="cabo_elite">
+                    <div class="ico" style="background:#9b59b6"></div>
+                    <div class="info"><b>Elite</b><small>409.60 KFE/s</small></div>
+                </button>
+                <button class="item" data-id="cabo_ultimate">
+                    <div class="ico" style="background:#d35400"></div>
+                    <div class="info"><b>Ultimate</b><small>3.27 MFE/s</small></div>
+                </button>
+            </div>
+
+            <div class="category">
+                <h3>Ferramentas</h3>
+                <button class="item tool" data-id="tool_remove">
+                    <div class="ico" style="background:#000"></div>
+                    <div class="info"><b>Remover</b><small>Apagar bloco</small></div>
+                </button>
+            </div>
+        </aside>
+
+        <div id="hud-bottom">
+            <div class="hint">🖱️ Clique esquerdo: colocar | Direito: orbitar | Scroll: zoom | ESC: cancelar</div>
+            <div class="selected">Selecionado: <span id="selected-name">Nenhum</span></div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+                  </html>
